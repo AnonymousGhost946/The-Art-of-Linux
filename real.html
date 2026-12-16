@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Orbitron:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <title>The Art of Linux</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            list-style: none;
+        }
+
+        body {
+            background-color: #101710;
+            color: #f5f0e6;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* HEADER */
+
+        header {
+            min-height: 85px;
+            padding: 10px 7%;
+            background-color: #0a260f;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        header .logo {
+            font-family: 'Italianno', cursive;
+            font-size: clamp(40px, 4vw, 55px);
+            color: #f5f0e6;
+            text-shadow: 0 2px 12px rgba(255,255,255,0.2);
+            white-space: nowrap;
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .menu li a {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #e5e5e5;
+            position: relative;
+            padding: 10px 0;
+            transition: 0.3s;
+        }
+
+        .menu li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: #c9a45c;
+            transition: 0.3s;
+        }
+
+        .menu li a:hover {
+            color: #c9a45c;
+        }
+
+        .menu li a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 80vh;
+            padding: 60px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background:
+                radial-gradient(circle at 80% 50%, #18351e, #101710 65%);
+        }
+
+        .hero .img {
+            width: 50%;
+        }
+
+        .hero .img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        .hero .heroText {
+            width: 50%;
+        }
+
+        .heroText .small-title {
+            color: #c9a45c;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .heroText h1 {
+            font-size: clamp(32px, 4vw, 55px);
+            line-height: 1.2;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .heroText h1 span {
+            color: #c9a45c;
+        }
+
+        .heroText p {
+            color: #b9c1b8;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .heroText .btn {
+            display: inline-block;
+            padding: 13px 28px;
+            background-color: #c9a45c;
+            color: #101710;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .heroText .btn:hover {
+            background-color: #f0d18c;
+            transform: translateY(-3px);
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                padding: 15px;
+                gap: 10px;
+            }
+
+            .menu {
+                gap: 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .menu li a {
+                font-size: 10px;
+            }
+
+            .hero {
+                flex-direction: column;
+                padding: 40px 6%;
+                gap: 35px;
+            }
+
+            .hero .img,
+            .hero .heroText {
+                width: 100%;
+            }
+
+            .heroText {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">The Art of Linux</div>
+
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="img">
+                <img src="/artoflinux.png" alt="The Art of Linux">
+            </div>
+
+            <div class="heroText">
+
+                <div class="small-title">EXPLORE • LEARN • CREATE</div>
+
+                <h1>
+                    Discover the Art of
+                    <span>Linux.</span>
+                </h1>
+
+                <p>
+                    Linux is more than an operating system.
+                    It is a world of freedom, creativity and control.
+                    Explore the command line, understand how systems
+                    work, and build your skills one command at a time.
+                </p>
+
+                <a href="about.html" class="btn">Explore More</a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
