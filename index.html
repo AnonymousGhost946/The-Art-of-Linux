@@ -1,629 +1,529 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Art of Linux — Field Notes</title>
-
-
-
-<style>
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
-:root {
-    --paper: #071b12;
-    --ink: #ffffff;
-    --muted: #a0b5a6;
-    --line: #244332;
-    --green: #7ee787;
-    --dark: #030d08;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Space Grotesk', sans-serif;
-}
-
-/* HEADER */
-
-header {
-    min-height: 75px;
-    padding: 0 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--line);
-    background: #06150d;
-}
-
-.logo {
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: white;
-}
-
-.logo span,
-.hero h1 span {
-    color: var(--green);
-}
-
-nav {
-    display: flex;
-    gap: 30px;
-}
-
-nav a {
-    text-decoration: none;
-    color: var(--muted);
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    text-transform: uppercase;
-}
-
-nav a:hover {
-    color: var(--green);
-}
-
-/* MAIN */
-
-main {
-    max-width: 1250px;
-    width: 86%;
-    margin: auto;
-}
-
-/* HERO */
-
-.hero {
-    padding: 100px 0 85px;
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 50px;
-    align-items: center;
-}
-
-.eyebrow {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--green);
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    font-size: clamp(48px, 7vw, 92px);
-    line-height: .95;
-    letter-spacing: -5px;
-    color: white;
-}
-
-.hero-description {
-    color: var(--muted);
-    max-width: 500px;
-    line-height: 1.9;
-    font-size: 15px;
-    margin-top: 30px;
-}
-
-/* HERO ART */
-
-.hero-art {
-    background: var(--dark);
-    color: var(--green);
-    border: 1px solid var(--line);
-    padding: 30px;
-    min-height: 280px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: relative;
-    overflow: hidden;
-}
-
-.hero-art::after {
-    content: "LINUX";
-    position: absolute;
-    font-size: 85px;
-    font-weight: 700;
-    color: rgba(255,255,255,.035);
-    right: -5px;
-    bottom: 30px;
-    transform: rotate(-90deg);
-}
-
-.art-top,
-.art-bottom {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 1px;
-}
-
-.art-number {
-    font-size: clamp(65px, 9vw, 110px);
-    font-weight: 700;
-    letter-spacing: -8px;
-}
-
-/* COMMAND INDEX */
-
-.index {
-    border-top: 2px solid var(--line);
-    padding: 35px 0 90px;
-}
-
-.index-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    margin-bottom: 35px;
-    gap: 15px;
-}
-
-.index-heading h2 {
-    font-size: clamp(27px, 4vw, 42px);
-    letter-spacing: -2px;
-    color: white;
-}
-
-.index-heading small {
-    font-family: 'DM Mono', monospace;
-    color: var(--muted);
-    font-size: 10px;
-}
-
-/* SEARCH */
-
-.search-area {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 25px;
-}
-
-.search-area input {
-    width: 100%;
-    background: #0c281a;
-    border: 1px solid var(--line);
-    color: white;
-    padding: 15px;
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    outline: none;
-}
-
-.search-area input::placeholder {
-    color: #829889;
-}
-
-.search-area input:focus {
-    border-color: var(--green);
-}
-
-/* FILTERS */
-
-.filters {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 35px;
-}
-
-.filters button {
-    background: #0b2417;
-    border: 1px solid var(--line);
-    padding: 9px 15px;
-    cursor: pointer;
-    color: var(--muted);
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    text-transform: uppercase;
-    transition: .2s;
-}
-
-.filters button.active,
-.filters button:hover {
-    background: var(--green);
-    color: #06150d;
-    border-color: var(--green);
-}
-
-/* COMMAND ENTRIES */
-
-.command-list {
-    border-top: 1px solid var(--line);
-}
-
-.command {
-    display: grid;
-    grid-template-columns: 70px 1fr 150px 30px;
-    align-items: center;
-    gap: 20px;
-    padding: 27px 15px;
-    border-bottom: 1px solid var(--line);
-    text-decoration: none;
-    color: white;
-    transition: .25s;
-}
-
-.command:hover {
-    background: #0d2b1b;
-    padding-left: 25px;
-}
-
-.command-number {
-    font-family: 'DM Mono', monospace;
-    color: #789483;
-    font-size: 12px;
-}
-
-.command h3 {
-    font-size: 25px;
-    letter-spacing: -1px;
-    color: white;
-}
-
-.command p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 5px;
-}
-
-.command-category {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    color: var(--green);
-    text-align: right;
-}
-
-.command-arrow {
-    font-size: 20px;
-    color: var(--green);
-    text-align: right;
-}
-
-.no-results {
-    display: none;
-    padding: 35px 0;
-    color: var(--muted);
-}
-
-/* ABOUT */
-
-.about {
-    background: #0c281a;
-    border: 1px solid var(--line);
-    color: white;
-    padding: 55px;
-    margin-bottom: 80px;
-}
-
-.about h2 {
-    font-size: clamp(28px, 5vw, 48px);
-    margin-bottom: 20px;
-}
-
-.about p {
-    color: var(--muted);
-    line-height: 1.9;
-    max-width: 650px;
-    font-size: 14px;
-}
-
-/* FOOTER */
-
-footer {
-    border-top: 1px solid var(--line);
-    padding: 25px 7%;
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    color: var(--muted);
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-}
-
-/* MOBILE */
-
-@media(max-width: 750px) {
-
-    main {
-        width: 90%;
-    }
-
-    header {
-        padding: 20px 5%;
-        flex-direction: column;
-        gap: 18px;
-    }
-
-    nav {
-        gap: 20px;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-        padding: 65px 0;
-        gap: 35px;
-    }
-
-    .hero h1 {
-        letter-spacing: -3px;
-    }
-
-    .hero-art {
-        min-height: 220px;
-    }
-
-    .command {
-        grid-template-columns: 35px 1fr 25px;
-        gap: 10px;
-    }
-
-    .command-category {
-        display: none;
-    }
-
-    .about {
-        padding: 30px;
-    }
-
-    footer {
-        flex-direction: column;
-        text-align: center;
-    }
-}
-
-@media(max-width: 380px) {
-
-    .logo {
-        font-size: 14px;
-    }
-
-    nav {
-        gap: 13px;
-    }
-
-    nav a {
-        font-size: 9px;
-    }
-
-    .hero h1 {
-        font-size: 47px;
-    }
-
-    .command h3 {
-        font-size: 21px;
-    }
-
-    .index-heading {
-        align-items: start;
-        flex-direction: column;
-    }
-}
-
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Orbitron:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <title>The Art of Linux</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            list-style: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #101710;
+            color: #f5f0e6;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* HEADER */
+
+        header {
+            min-height: 85px;
+            padding: 10px 8%;
+            background: #0a260f;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-family: 'Italianno', cursive;
+            font-size: clamp(40px, 4vw, 58px);
+            color: #f5f0e6;
+            text-shadow: 0 2px 12px rgba(255,255,255,0.2);
+            white-space: nowrap;
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .menu li a {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #e5e5e5;
+            position: relative;
+            padding: 10px 0;
+            transition: 0.3s;
+        }
+
+        .menu li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: #c9a45c;
+            transition: 0.3s;
+        }
+
+        .menu li a:hover {
+            color: #c9a45c;
+        }
+
+        .menu li a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 80vh;
+            padding: 70px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            background:
+                radial-gradient(circle at 80% 50%, #1c3922, #101710 65%);
+        }
+
+        .hero .img {
+            width: 50%;
+        }
+
+        .hero .img img {
+            width: 100%;
+            display: block;
+            border-radius: 14px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(201,164,92,0.2);
+        }
+
+        .heroText {
+            width: 50%;
+        }
+
+        .small-title {
+            color: #c9a45c;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 22px;
+        }
+
+        .heroText h1 {
+            font-size: clamp(35px, 4vw, 58px);
+            line-height: 1.2;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .heroText h1 span {
+            color: #c9a45c;
+        }
+
+        .heroText p {
+            color: #b9c1b8;
+            font-size: 15px;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #c9a45c;
+            color: #101710;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #f0d18c;
+            transform: translateY(-3px);
+        }
+
+        /* LEARNING SECTION */
+
+        .learning {
+            padding: 90px 8%;
+            background: #101710;
+        }
+
+        .learning-header {
+            margin-bottom: 45px;
+            text-align: center;
+        }
+
+        .learning-header .small-title {
+            margin-bottom: 12px;
+        }
+
+        .learning-header h2 {
+            font-size: clamp(28px, 3vw, 40px);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .learning-header h2 span {
+            color: #c9a45c;
+        }
+
+        .learning-header p {
+            max-width: 650px;
+            margin: auto;
+            color: #aab5aa;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* VERTICAL COMMAND LIST */
+
+        .bookContent {
+            max-width: 850px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .command-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 25px 30px;
+            background: linear-gradient(120deg, #17251b, #132018);
+            border: 1px solid #304b36;
+            border-radius: 10px;
+            color: #f5f0e6;
+            transition: 0.3s ease;
+        }
+
+        .command-card:hover {
+            transform: translateX(7px);
+            border-color: #c9a45c;
+            background: #203426;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .command-info {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .command-number {
+            color: #718574;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+        }
+
+        .command-name {
+            color: #c9a45c;
+            font-family: monospace;
+            font-size: 30px;
+            min-width: 100px;
+        }
+
+        .command-description h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .command-description p {
+            color: #aab5aa;
+            font-size: 13px;
+        }
+
+        .command-link {
+            color: #70bd8b;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .command-card:hover .command-link {
+            color: #c9a45c;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 30px 8%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #849184;
+            font-size: 12px;
+        }
+
+        footer span {
+            color: #c9a45c;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                padding: 15px;
+                gap: 10px;
+            }
+
+            .menu {
+                gap: 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .menu li a {
+                font-size: 10px;
+            }
+
+            .hero {
+                flex-direction: column;
+                padding: 45px 6%;
+                gap: 35px;
+            }
+
+            .hero .img,
+            .heroText {
+                width: 100%;
+            }
+
+            .heroText {
+                text-align: center;
+            }
+
+            .learning {
+                padding: 65px 6%;
+            }
+
+            .command-card {
+                padding: 20px 15px;
+                gap: 12px;
+            }
+
+            .command-info {
+                gap: 12px;
+            }
+
+            .command-name {
+                font-size: 24px;
+                min-width: 65px;
+            }
+
+            .command-description h3 {
+                font-size: 14px;
+            }
+
+            .command-description p {
+                font-size: 11px;
+            }
+
+            .command-link {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .command-card {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .command-link {
+                padding-left: 77px;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">THE ART <span>/</span> OF LINUX</div>
+    <!-- HEADER -->
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#index">Archive</a>
-        <a href="#about">About</a>
-    </nav>
-</header>
+    <header>
 
-<main>
+        <div class="logo">The Art of Linux</div>
 
-<section class="hero" id="home">
- <div class="hero-art">
-        <img src="/artoflinux.png" alt="">
-    </div>
-    <div>
-        <p class="eyebrow">PERSONAL RESEARCH / LINUX JOURNAL</p>
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learning.html">Learning</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
 
-        <h1>
-            THE SYSTEM<br>
-            IS YOURS TO<br>
-            <span>UNDERSTAND.</span>
-        </h1>
-
-        <p class="hero-description">
-            A personal collection of Linux experiments,
-            commands, technical discoveries and practical
-            lessons. Documenting the journey, one command
-            at a time.
-        </p>
-    </div>
-
-   
-
-</section>
+    </header>
 
 
-<section class="index" id="index">
+    <main>
 
-    <div class="index-heading">
-        <div>
-            <p class="eyebrow">THE KNOWLEDGE COLLECTION</p>
-            <h2>Command Index.</h2>
-        </div>
+        <!-- HERO SECTION -->
 
-        <small id="count">04 DOCUMENTS</small>
-    </div>
+        <section class="hero">
 
-    <div class="search-area">
-        <input
-            type="search"
-            id="search"
-            placeholder="Search a command or topic..."
-        >
-    </div>
-
-    <div class="filters">
-        <button class="active" data-filter="all">All entries</button>
-        <button data-filter="storage">Storage</button>
-        <button data-filter="memory">Memory</button>
-        <button data-filter="system">System</button>
-        <button data-filter="network">Network</button>
-    </div>
-
-    <div class="command-list">
-
-        <a href="lessons/lsblk.html"
-           class="command"
-           data-category="storage">
-
-            <span class="command-number">001</span>
-            <div>
-                <h3>lsblk</h3>
-                <p>Understanding storage devices and partitions.</p>
+            <div class="img">
+                <img src="/artoflinux.png" alt="The Art of Linux">
             </div>
-            <span class="command-category">STORAGE</span>
-            <span class="command-arrow">↗</span>
-        </a>
 
+            <div class="heroText">
 
-        <a href="lessons/free.html"
-           class="command"
-           data-category="memory">
+                <div class="small-title">
+                    EXPLORE • LEARN • CREATE
+                </div>
 
-            <span class="command-number">002</span>
-            <div>
-                <h3>free -h</h3>
-                <p>Exploring RAM, available memory and swap.</p>
+                <h1>
+                    Discover the Art of
+                    <span>Linux.</span>
+                </h1>
+
+                <p>
+                    Linux is more than an operating system.
+                    It is a world of freedom, creativity and control.
+                    Explore the command line, understand how systems
+                    work, and build your skills one command at a time.
+                </p>
+
+                <a href="learning.html" class="btn">
+                    Start Learning
+                </a>
+
             </div>
-            <span class="command-category">MEMORY</span>
-            <span class="command-arrow">↗</span>
-        </a>
+
+        </section>
 
 
-        <a href="lessons/watch.html"
-           class="command"
-           data-category="system">
+        <!-- LEARNING SECTION -->
 
-            <span class="command-number">003</span>
-            <div>
-                <h3>watch</h3>
-                <p>Monitoring commands at regular intervals.</p>
+        <section class="learning" id="learning">
+
+            <div class="learning-header">
+
+                <div class="small-title">
+                    THE LINUX JOURNEY
+                </div>
+
+                <h2>
+                    Learn Linux <span>As a Student</span>
+                </h2>
+
+                <p>
+                    Every command has a purpose.
+                    Explore what each command does, understand its options,
+                    and practise it in your own Linux terminal.
+                    One command at a time.
+                </p>
+
             </div>
-            <span class="command-category">SYSTEM</span>
-            <span class="command-arrow">↗</span>
-        </a>
 
 
-        <a href="lessons/ip-addr.html"
-           class="command"
-           data-category="network">
+            <!-- COMMAND CARDS -->
 
-            <span class="command-number">004</span>
-            <div>
-                <h3>ip addr</h3>
-                <p>Understanding network interfaces and IP addresses.</p>
+            <div class="bookContent">
+
+                <a href="ls.html" class="command-card">
+
+                    <div class="command-info">
+                        <span class="command-number">01</span>
+
+                        <span class="command-name">ls</span>
+
+                        <div class="command-description">
+                            <h3>List Directory Contents</h3>
+                            <p>Explore files and directories.</p>
+                        </div>
+                    </div>
+
+                    <span class="command-link">Explore command →</span>
+
+                </a>
+
+
+                <a href="cd.html" class="command-card">
+
+                    <div class="command-info">
+                        <span class="command-number">02</span>
+
+                        <span class="command-name">cd</span>
+
+                        <div class="command-description">
+                            <h3>Change Directory</h3>
+                            <p>Move between directories in Linux.</p>
+                        </div>
+                    </div>
+
+                    <span class="command-link">Explore command →</span>
+
+                </a>
+
+
+                <a href="pwd.html" class="command-card">
+
+                    <div class="command-info">
+                        <span class="command-number">03</span>
+
+                        <span class="command-name">pwd</span>
+
+                        <div class="command-description">
+                            <h3>Print Working Directory</h3>
+                            <p>Find your current directory location.</p>
+                        </div>
+                    </div>
+
+                    <span class="command-link">Explore command →</span>
+
+                </a>
+
+
+                <a href="mkdir.html" class="command-card">
+
+                    <div class="command-info">
+                        <span class="command-number">04</span>
+
+                        <span class="command-name">mkdir</span>
+
+                        <div class="command-description">
+                            <h3>Make Directory</h3>
+                            <p>Create new directories.</p>
+                        </div>
+                    </div>
+
+                    <span class="command-link">Explore command →</span>
+
+                </a>
+
             </div>
-            <span class="command-category">NETWORK</span>
-            <span class="command-arrow">↗</span>
-        </a>
 
-    </div>
+        </section>
 
-    <p class="no-results" id="empty">
-        No matching entries found.
-    </p>
-
-</section>
+    </main>
 
 
-<section class="about" id="about">
-    <p class="eyebrow">ABOUT THIS PROJECT</p>
+    <!-- FOOTER -->
 
-    <h2>Knowledge through experimentation.</h2>
-
-    <p>
-        The Art of Linux is an independent learning archive.
-        It documents practical experiments, discoveries,
-        errors and lessons from the world of Linux.
-        This is not a textbook. It is a record of learning.
-    </p>
-</section>
-
-</main>
-
-<footer>
-    <span>THE ART OF LINUX</span>
-    <span>INDEPENDENT LEARNING ARCHIVE / 2026</span>
-</footer>
-
-
-<script>
-const search = document.getElementById("search");
-const commands = document.querySelectorAll(".command");
-const filters = document.querySelectorAll(".filters button");
-const empty = document.getElementById("empty");
-const count = document.getElementById("count");
-
-let activeFilter = "all";
-
-function updateCommands() {
-
-    const term = search.value.toLowerCase();
-    let visible = 0;
-
-    commands.forEach(command => {
-
-        const text = command.innerText.toLowerCase();
-        const category = command.dataset.category;
-
-        const matchesSearch = text.includes(term);
-        const matchesFilter =
-            activeFilter === "all" ||
-            category === activeFilter;
-
-        const show = matchesSearch && matchesFilter;
-
-        command.style.display = show ? "grid" : "none";
-
-        if (show) visible++;
-    });
-
-    empty.style.display = visible ? "none" : "block";
-    count.textContent = visible + " DOCUMENTS";
-}
-
-search.addEventListener("input", updateCommands);
-
-filters.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        filters.forEach(item =>
-            item.classList.remove("active")
-        );
-
-        button.classList.add("active");
-
-        activeFilter = button.dataset.filter;
-
-        updateCommands();
-    });
-});
-</script>
+    <footer>
+        <p>© 2026 <span>The Art of Linux</span> — Learn. Practise. Understand.</p>
+    </footer>
 
 </body>
 </html>
