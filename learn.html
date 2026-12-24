@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Linux | The Art of Linux</title>
+    <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Orbitron:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; text-decoration:none; list-style:none; }
+        html { scroll-behavior:smooth; scroll-padding-top:105px; }
+        body { background:#090a0d; color:#f4f4f5; font-family:'Poppins',sans-serif; }
+        header {
+            min-height:85px; padding:10px 8%; background:#08090c; display:flex;
+            justify-content:space-between; align-items:center; gap:20px;
+            border-bottom:1px solid #292b32; position:sticky; top:0; z-index:20;
+        }
+        .logo { font-family:'Italianno',cursive; font-size:clamp(40px,4vw,58px); color:#f5f0e6; white-space:nowrap; }
+        .menu { display:flex; align-items:center; gap:30px; }
+        .menu a {
+            font-family:'Orbitron',sans-serif; font-size:12px; letter-spacing:1.5px;
+            text-transform:uppercase; color:#e5e5e5; padding:10px 0; position:relative; transition:.3s;
+        }
+        .menu a::after { content:""; position:absolute; left:0; bottom:0; width:0; height:2px; background:#d5ad63; transition:.3s; }
+        .menu a:hover, .menu a.current { color:#d5ad63; }
+        .menu a:hover::after, .menu a.current::after { width:100%; }
+
+        .page-heading {
+            padding:65px 7% 55px; text-align:center;
+            background:radial-gradient(ellipse at center,#1b1c23 0%,#101116 50%,#090a0d 100%);
+            border-bottom:1px solid #292b32;
+        }
+        .eyebrow { color:#d5ad63; font:12px 'Orbitron',sans-serif; letter-spacing:4px; margin-bottom:16px; }
+        .page-heading h1 { font-size:clamp(32px,4vw,52px); font-weight:500; margin-bottom:14px; }
+        .page-heading h1 span { color:#d5ad63; }
+        .page-heading p { max-width:720px; margin:auto; color:#a7a9b2; font-size:14px; line-height:1.9; }
+
+        .book-layout {
+            max-width:1400px; margin:auto; padding:45px 5%;
+            display:grid; grid-template-columns:245px minmax(0,1fr); gap:35px; align-items:start;
+        }
+        .book-sidebar {
+            position:sticky; top:110px; padding:24px 18px;
+            background:#111218; border:1px solid #30323b; border-radius:12px;
+        }
+        .book-sidebar h2 { color:#d5ad63; font:12px 'Orbitron',sans-serif; letter-spacing:2px; margin:0 0 18px 8px; }
+        .book-sidebar a {
+            display:block; padding:10px 12px; color:#a7a9b2; font-size:12px;
+            border-radius:6px; transition:.25s;
+        }
+        .book-sidebar a:hover { color:#d5ad63; background:#20212a; }
+        .book-content { min-width:0; }
+        .chapter {
+            padding:35px; margin-bottom:28px; scroll-margin-top:110px;
+            background:linear-gradient(135deg,#191a21,#101116);
+            border:1px solid #30323b; border-radius:14px;
+            box-shadow:0 15px 40px rgba(0,0,0,.15);
+        }
+        .chapter-tag { color:#d5ad63; font:11px 'Orbitron',sans-serif; letter-spacing:3px; margin-bottom:12px; }
+        .chapter h2 { font-size:clamp(23px,3vw,30px); font-weight:500; margin-bottom:16px; }
+        .chapter h2 code { color:#e6bd73; font-family:monospace; }
+        .chapter h3 { color:#e6bd73; font-size:16px; font-weight:500; margin:25px 0 10px; }
+        .chapter p { color:#b1b3bc; font-size:13px; line-height:2; margin:10px 0; }
+        .chapter ul { padding-left:20px; margin:12px 0; }
+        .chapter li { list-style:disc; color:#b1b3bc; font-size:13px; line-height:1.9; margin:5px 0; }
+        .chapter code.inline { color:#e6bd73; background:#08090c; padding:3px 7px; border-radius:4px; }
+        pre {
+            overflow-x:auto; margin:14px 0; padding:18px 20px;
+            background:#08090c; border:1px solid #30323b; border-radius:8px;
+            color:#9be0ad; font:14px/1.8 monospace;
+        }
+        .note {
+            margin-top:18px; padding:15px 18px; border-left:3px solid #d5ad63;
+            background:#20212a; border-radius:0 7px 7px 0;
+        }
+        .note p { margin:0; font-size:12px; }
+        .lesson-nav { display:flex; justify-content:space-between; gap:15px; margin-top:25px; }
+        .lesson-nav a {
+            display:inline-block; padding:11px 17px; border:1px solid #625238;
+            border-radius:5px; color:#e6bd73; font-size:12px; transition:.25s;
+        }
+        .lesson-nav a:hover { background:#d5ad63; color:#111216; }
+        .back-top { display:inline-block; margin-top:22px; color:#d5ad63; font-size:12px; }
+        footer { padding:30px 8%; text-align:center; background:#08090c; border-top:1px solid #292b32; color:#858894; font-size:12px; }
+        footer span { color:#d5ad63; }
+
+        @media(max-width:900px) {
+            .book-layout { grid-template-columns:1fr; }
+            .book-sidebar { position:static; }
+            .book-sidebar nav { display:flex; flex-wrap:wrap; gap:4px; }
+        }
+        @media(max-width:768px) {
+            header { flex-direction:column; padding:15px; gap:10px; }
+            .menu { gap:18px; flex-wrap:wrap; justify-content:center; }
+            .menu a { font-size:10px; }
+            .page-heading { padding:48px 6%; }
+            .book-layout { padding:30px 5%; }
+            .chapter { padding:24px 20px; }
+        }
+        @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; } }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">The Art of Linux</div>
+    <nav aria-label="Main navigation">
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a class="current" href="learn.html">Learn</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="top">
+    <section class="page-heading">
+        <div class="eyebrow">YOUR LINUX KNOWLEDGE BOOK</div>
+        <h1>Learn <span>Linux</span></h1>
+        <p>
+            A practical, chapter-by-chapter guide to the Linux command line.
+            Read each lesson, study the examples, and practise the commands in your own terminal.
+        </p>
+    </section>
+
+    <div class="book-layout">
+        <aside class="book-sidebar">
+            <h2>BOOK CONTENTS</h2>
+            <nav aria-label="Book chapters">
+                <a href="#introduction">Introduction</a>
+                <a href="#ls">ls — List files</a>
+                <a href="#cd">cd — Change directory</a>
+                <a href="#pwd">pwd — Current location</a>
+                <a href="#mkdir">mkdir — Create directory</a>
+                <a href="#cat">cat — Read files</a>
+                <a href="#touch">touch — Create files</a>
+                <a href="#cp">cp — Copy files</a>
+                <a href="#mv">mv — Move and rename</a>
+            </nav>
+        </aside>
+
+        <article class="book-content">
+            <section class="chapter" id="introduction">
+                <div class="chapter-tag">WELCOME TO THE BOOK</div>
+                <h2>Start with the command line</h2>
+                <p>
+                    The Linux command line is a way to communicate with your operating system
+                    by typing commands into a terminal. Instead of choosing every action from
+                    a graphical interface, you can tell Linux exactly what you want it to do.
+                </p>
+                <p>
+                    This book is organised as a collection of practical lessons. Each lesson
+                    introduces a command, explains what it does, and gives you examples to try.
+                </p>
+                <div class="note"><p><strong>Practice tip:</strong> Type each example yourself in your terminal. Change filenames and directory names to see what happens.</p></div>
+            </section>
+
+            <section class="chapter" id="ls">
+                <div class="chapter-tag">FILES AND DIRECTORIES</div>
+                <h2><code>ls</code> — List Directory Contents</h2>
+                <p>
+                    The <code class="inline">ls</code> command displays the files and directories
+                    inside a directory. When you run it without an argument, it lists the contents
+                    of your current working directory.
+                </p>
+                <h3>Basic usage</h3>
+                <pre><code>ls</code></pre>
+                <p>Use the following options to change the information displayed:</p>
+                <pre><code>ls -l
+ls -a
+ls -la</code></pre>
+                <ul>
+                    <li><code class="inline">-l</code> displays a long listing with details such as permissions, owner, size and date.</li>
+                    <li><code class="inline">-a</code> includes hidden entries, whose names usually begin with a dot.</li>
+                    <li><code class="inline">-la</code> combines both options.</li>
+                </ul>
+                <div class="note"><p><strong>Try it:</strong> Run <code class="inline">ls</code>, then <code class="inline">ls -la</code>. Compare the output.</p></div>
+                <div class="lesson-nav"><span></span><a href="#cd">Next: cd →</a></div>
+            </section>
+
+            <section class="chapter" id="cd">
+                <div class="chapter-tag">MOVING AROUND</div>
+                <h2><code>cd</code> — Change Directory</h2>
+                <p>
+                    The <code class="inline">cd</code> command changes your current working
+                    directory. It lets you move between folders in the filesystem.
+                </p>
+                <h3>Basic usage</h3>
+                <pre><code>cd Documents
+cd ..
+cd ~</code></pre>
+                <ul>
+                    <li><code class="inline">cd Documents</code> enters the Documents directory if it exists in your current location.</li>
+                    <li><code class="inline">cd ..</code> moves one directory level up.</li>
+                    <li><code class="inline">cd ~</code> takes you to your home directory.</li>
+                </ul>
+                <div class="note"><p><strong>Try it:</strong> Use <code class="inline">pwd</code> before and after each <code class="inline">cd</code> command to see how your location changes.</p></div>
+                <div class="lesson-nav"><a href="#ls">← Previous: ls</a><a href="#pwd">Next: pwd →</a></div>
+            </section>
+
+            <section class="chapter" id="pwd">
+                <div class="chapter-tag">KNOW YOUR LOCATION</div>
+                <h2><code>pwd</code> — Print Working Directory</h2>
+                <p>
+                    The <code class="inline">pwd</code> command prints the full path of the
+                    directory you are currently working in. It is useful when you need to know
+                    exactly where you are in the filesystem.
+                </p>
+                <h3>Basic usage</h3>
+                <pre><code>pwd</code></pre>
+                <p>The terminal prints a path, for example:</p>
+                <pre><code>/home/your-user/Documents</code></pre>
+                <div class="note"><p><strong>Remember:</strong> <code class="inline">pwd</code> reports your current location; it does not change directories.</p></div>
+                <div class="lesson-nav"><a href="#cd">← Previous: cd</a><a href="#mkdir">Next: mkdir →</a></div>
+            </section>
+
+            <section class="chapter" id="mkdir">
+                <div class="chapter-tag">CREATING DIRECTORIES</div>
+                <h2><code>mkdir</code> — Make Directory</h2>
+                <p>
+                    The <code class="inline">mkdir</code> command creates a new directory.
+                    A directory is another name for a folder.
+                </p>
+                <h3>Basic usage</h3>
+                <pre><code>mkdir Projects
+mkdir LinuxNotes</code></pre>
+                <p>You can create multiple directories in one command:</p>
+                <pre><code>mkdir photos documents backups</code></pre>
+                <p>To create a directory path with missing parent directories, use:</p>
+                <pre><code>mkdir -p Projects/Linux/Commands</code></pre>
+                <div class="note"><p><strong>Try it:</strong> Create a directory named <code class="inline">practice</code>, then use <code class="inline">ls</code> to confirm it exists.</p></div>
+                <div class="lesson-nav"><a href="#pwd">← Previous: pwd</a><a href="#cat">Next: cat →</a></div>
+            </section>
+
+            <section class="chapter" id="cat">
+                <div class="chapter-tag">READING FILES</div>
+                <h2><code>cat</code> — Display File Contents</h2>
+                <p>
+                    The <code class="inline">cat</code> command reads a file and prints its
+                    contents in the terminal. It is commonly used for quickly viewing short text files.
+                </p>
+                <h3>Basic usage</h3>
+                <pre><code>cat notes.txt</code></pre>
+                <p>You can display the contents of more than one file:</p>
+                <pre><code>cat first.txt second.txt</code></pre>
+                <div class="note"><p><strong>Note:</strong> If the file does not exist or you do not have permission to read it, Linux will show an error.</p></div>
+                <div class="lesson-nav"><a href="#mkdir">← Previous: mkdir</a><a href="#touch">Next: touch →</a></div>
+            </section>
+
+            <section class="chapter" id="touch">
+                <div class="chapter-tag">CREATING FILES</div>
+                <h2><code>touch</code> — Create an Empty File</h2>
+                <p>
+                    The <code class="inline">touch</code> command creates an empty file when
+                    the named file does not already exist. If the file exists, it normally updates
+                    its access and modification timestamps.
+                </p>
+                <h3>Basic usage</h3>
+                <pre><code>touch notes.txt</code></pre>
+                <p>You can create multiple empty files in one command:</p>
+                <pre><code>touch file1.txt file2.txt file3.txt</code></pre>
+                <div class="note"><p><strong>Try it:</strong> Run <code class="inline">touch practice.txt</code>, then use <code class="inline">ls -l</code> to inspect the new file.</p></div>
+                <div class="lesson-nav"><a href="#cat">← Previous: cat</a><a href="#cp">Next: cp →</a></div>
+            </section>
+
+            <section class="chapter" id="cp">
+                <div class="chapter-tag">COPYING FILES</div>
+                <h2><code>cp</code> — Copy Files and Directories</h2>
+                <p>
+                    The <code class="inline">cp</code> command copies a file from one location
+                    to another. The original file remains in its original location.
+                </p>
+                <h3>Copy a file</h3>
+                <pre><code>cp notes.txt notes-backup.txt</code></pre>
+                <p>Copy a file into another directory:</p>
+                <pre><code>cp notes.txt Documents/</code></pre>
+                <p>To copy a directory and everything inside it, use the recursive option:</p>
+                <pre><code>cp -r Projects Projects-backup</code></pre>
+                <div class="note"><p><strong>Be careful:</strong> Check the destination before copying. An existing file with the same destination name may be overwritten.</p></div>
+                <div class="lesson-nav"><a href="#touch">← Previous: touch</a><a href="#mv">Next: mv →</a></div>
+            </section>
+
+            <section class="chapter" id="mv">
+                <div class="chapter-tag">MOVING AND RENAMING</div>
+                <h2><code>mv</code> — Move or Rename Files</h2>
+                <p>
+                    The <code class="inline">mv</code> command moves files or directories to
+                    another location. It can also rename them.
+                </p>
+                <h3>Rename a file</h3>
+                <pre><code>mv old.txt new.txt</code></pre>
+                <p>Move a file into another directory:</p>
+                <pre><code>mv notes.txt Documents/</code></pre>
+                <p>You can also move a directory:</p>
+                <pre><code>mv Projects Documents/</code></pre>
+                <div class="note"><p><strong>Be careful:</strong> Like <code class="inline">cp</code>, moving can replace an existing destination file. Check the destination before running the command.</p></div>
+                <div class="lesson-nav"><a href="#cp">← Previous: cp</a><a href="#top">Back to top ↑</a></div>
+            </section>
+        </article>
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 <span>The Art of Linux</span> — Learn. Practise. Understand.</p>
+</footer>
+</body>
+</html>

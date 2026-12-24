@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About The Art of Linux — a practical learning journal about Linux, the command line, systems and curiosity.">
+    <title>About | The Art of Linux</title>
+    <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Orbitron:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; text-decoration:none; list-style:none; }
+        html { scroll-behavior:smooth; }
+        body { background:#090a0d; color:#f4f4f5; font-family:'Poppins',sans-serif; }
+        :root { --gold:#d5ad63; --muted:#a7a9b2; --line:#2c2e37; --panel:#14151c; }
+        header {
+            min-height:85px; padding:10px 8%; background:#08090c; display:flex;
+            justify-content:space-between; align-items:center; gap:20px;
+            border-bottom:1px solid #292b32; position:relative; z-index:5;
+        }
+        .logo { font-family:'Italianno',cursive; font-size:clamp(40px,4vw,58px); color:#f5f0e6; white-space:nowrap; }
+        .menu { display:flex; align-items:center; gap:30px; }
+        .menu a {
+            font-family:'Orbitron',sans-serif; font-size:12px; letter-spacing:1.5px;
+            text-transform:uppercase; color:#e5e5e5; position:relative; padding:10px 0; transition:.3s;
+        }
+        .menu a::after { content:""; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--gold); transition:.3s; }
+        .menu a:hover, .menu a.current { color:var(--gold); }
+        .menu a:hover::after, .menu a.current::after { width:100%; }
+
+        .about-hero {
+            min-height:570px; padding:90px 8%; display:grid; grid-template-columns:1.15fr .85fr;
+            align-items:center; gap:65px; overflow:hidden; position:relative;
+            background:radial-gradient(ellipse at 78% 45%,#24232a 0%,#121319 42%,#090a0d 78%);
+            border-bottom:1px solid var(--line);
+        }
+        .about-hero::before {
+            content:""; position:absolute; width:430px; height:430px; border:1px solid rgba(213,173,99,.12);
+            border-radius:50%; right:7%; top:50%; transform:translateY(-50%);
+            box-shadow:0 0 0 35px rgba(213,173,99,.025),0 0 0 75px rgba(213,173,99,.018);
+        }
+        .eyebrow { color:var(--gold); font:11px 'Orbitron',sans-serif; letter-spacing:4px; margin-bottom:22px; }
+        .hero-copy, .hero-art { position:relative; z-index:1; }
+        .hero-copy h1 { font-size:clamp(42px,5vw,68px); line-height:1.12; font-weight:500; margin-bottom:25px; }
+        .hero-copy h1 span { color:var(--gold); }
+        .hero-copy p { max-width:650px; color:var(--muted); font-size:15px; line-height:2; margin-bottom:30px; }
+        .hero-actions { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+        .btn {
+            display:inline-flex; align-items:center; justify-content:center; padding:13px 23px;
+            border:1px solid var(--gold); border-radius:4px; color:#111216; background:var(--gold);
+            font-size:12px; font-weight:600; transition:.25s;
+        }
+        .btn:hover { background:#f0cf91; border-color:#f0cf91; transform:translateY(-3px); }
+        .btn.secondary { color:var(--gold); background:transparent; }
+        .btn.secondary:hover { color:#111216; background:var(--gold); }
+        .hero-art { display:flex; justify-content:center; align-items:center; min-height:360px; }
+        .orbit {
+            width:min(340px,78vw); aspect-ratio:1; border:1px solid rgba(213,173,99,.65);
+            border-radius:50%; display:grid; place-items:center; position:relative;
+            background:radial-gradient(circle,#292a33 0%,#14151c 62%,#0b0c10 100%);
+            box-shadow:0 0 55px rgba(213,173,99,.12),inset 0 0 45px rgba(213,173,99,.07);
+            animation:slowFloat 6s ease-in-out infinite;
+        }
+        .orbit::before, .orbit::after { content:""; position:absolute; border:1px solid rgba(213,173,99,.25); border-radius:50%; }
+        .orbit::before { inset:18px; }
+        .orbit::after { inset:-17px; border-style:dashed; opacity:.55; }
+        .orbit-mark { text-align:center; position:relative; z-index:1; }
+        .orbit-mark .terminal { color:#9be0ad; font:clamp(28px,4vw,42px) monospace; margin-bottom:13px; }
+        .orbit-mark .name { color:#f4f4f5; font:12px 'Orbitron',sans-serif; letter-spacing:4px; }
+        .orbit-mark .sub { color:#8f929d; font-size:11px; margin-top:9px; }
+        .orbit-dot { position:absolute; width:13px; height:13px; border-radius:50%; background:var(--gold); box-shadow:0 0 18px rgba(213,173,99,.8); }
+        .dot-one { top:12%; left:22%; } .dot-two { right:8%; top:48%; width:8px; height:8px; } .dot-three { bottom:13%; left:24%; width:9px; height:9px; }
+        @keyframes slowFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+        .section { padding:95px 8%; }
+        .section-heading { max-width:720px; margin:0 auto 48px; text-align:center; }
+        .section-heading .eyebrow { margin-bottom:14px; }
+        .section-heading h2 { font-size:clamp(28px,3.5vw,42px); font-weight:500; margin-bottom:15px; }
+        .section-heading h2 span { color:var(--gold); }
+        .section-heading p { color:var(--muted); font-size:13px; line-height:1.9; }
+        .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; max-width:1100px; margin:auto; }
+        .story-card {
+            padding:30px; background:linear-gradient(145deg,#1a1b23,#101116);
+            border:1px solid #30323b; border-radius:12px; transition:.3s;
+        }
+        .story-card:hover { transform:translateY(-5px); border-color:rgba(213,173,99,.55); box-shadow:0 15px 35px rgba(0,0,0,.2); }
+        .card-icon {
+            width:45px; height:45px; display:grid; place-items:center; margin-bottom:20px;
+            border:1px solid rgba(213,173,99,.45); border-radius:10px; color:var(--gold);
+            background:rgba(213,173,99,.07); font:20px monospace;
+        }
+        .story-card h3 { font-size:18px; font-weight:500; margin-bottom:12px; }
+        .story-card p { color:var(--muted); font-size:13px; line-height:1.9; }
+
+        .principles { background:linear-gradient(180deg,#0d0e13,#12131a 50%,#0b0c10); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+        .principle-grid { max-width:1100px; margin:auto; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+        .principle {
+            padding:28px 24px; text-align:center; border:1px solid #30323b; border-radius:10px;
+            background:rgba(20,21,28,.75);
+        }
+        .principle .symbol { color:var(--gold); font:26px monospace; margin-bottom:17px; }
+        .principle h3 { font-size:15px; font-weight:500; margin-bottom:10px; }
+        .principle p { color:var(--muted); font-size:12px; line-height:1.8; }
+
+        .journey { max-width:1000px; margin:auto; }
+        .journey-line { position:relative; margin-top:40px; }
+        .journey-line::before { content:""; position:absolute; left:16px; top:8px; bottom:8px; width:1px; background:linear-gradient(var(--gold),#41434d); }
+        .journey-step { position:relative; padding:0 0 30px 55px; }
+        .journey-step:last-child { padding-bottom:0; }
+        .journey-step::before {
+            content:""; position:absolute; left:9px; top:5px; width:14px; height:14px;
+            border-radius:50%; background:#111216; border:2px solid var(--gold);
+            box-shadow:0 0 15px rgba(213,173,99,.25);
+        }
+        .journey-step h3 { font-size:16px; font-weight:500; margin-bottom:7px; }
+        .journey-step p { color:var(--muted); font-size:13px; line-height:1.8; }
+
+        .quote-section { padding:85px 8%; text-align:center; background:radial-gradient(ellipse at center,#24232a 0%,#111218 55%,#090a0d 100%); border-top:1px solid var(--line); }
+        .quote-mark { color:var(--gold); font:60px Georgia,serif; line-height:.8; }
+        blockquote { max-width:850px; margin:20px auto; color:#f2eee5; font-size:clamp(21px,3vw,31px); line-height:1.6; font-weight:300; }
+        .quote-caption { color:#8e919b; font:10px 'Orbitron',sans-serif; letter-spacing:3px; }
+        .closing { padding:85px 8%; text-align:center; }
+        .closing h2 { font-size:clamp(28px,3vw,40px); font-weight:500; margin-bottom:14px; }
+        .closing h2 span { color:var(--gold); }
+        .closing p { max-width:620px; margin:0 auto 25px; color:var(--muted); font-size:13px; line-height:1.9; }
+        footer { padding:30px 8%; text-align:center; background:#08090c; border-top:1px solid #292b32; color:#858894; font-size:12px; }
+        footer span { color:var(--gold); }
+
+        @media(max-width:850px) {
+            .about-hero { grid-template-columns:1fr; text-align:center; gap:35px; padding:65px 7%; }
+            .hero-copy p { margin-left:auto; margin-right:auto; }
+            .hero-actions { justify-content:center; }
+            .hero-art { min-height:300px; }
+            .orbit { width:280px; }
+            .principle-grid { grid-template-columns:1fr 1fr; }
+        }
+        @media(max-width:768px) {
+            header { flex-direction:column; padding:15px; gap:10px; }
+            .menu { gap:18px; flex-wrap:wrap; justify-content:center; }
+            .menu a { font-size:10px; }
+            .section { padding:65px 6%; }
+        }
+        @media(max-width:560px) {
+            .story-grid, .principle-grid { grid-template-columns:1fr; }
+            .story-card { padding:24px; }
+            .about-hero { padding:55px 6%; }
+            .hero-copy h1 { font-size:42px; }
+            .orbit { width:235px; }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            *,*::before,*::after { animation:none !important; scroll-behavior:auto !important; transition:none !important; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">The Art of Linux</div>
+    <nav aria-label="Main navigation">
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="learn.html">Learn</a></li>
+            <li><a class="current" href="about.html">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section class="about-hero">
+        <div class="hero-copy">
+            <div class="eyebrow">BEHIND THE TERMINAL</div>
+            <h1>More than commands.<br><span>A way of thinking.</span></h1>
+            <p>
+                The Art of Linux is a personal learning space built around curiosity,
+                practice and understanding. It is a place to explore Linux one concept
+                at a time — from the first terminal command to the inner workings of a system.
+            </p>
+            <div class="hero-actions">
+                <a class="btn" href="learn.html">Explore the Book</a>
+                <a class="btn secondary" href="#our-purpose">Discover the Purpose</a>
+            </div>
+        </div>
+        <div class="hero-art" aria-label="Decorative terminal-inspired artwork">
+            <div class="orbit">
+                <span class="orbit-dot dot-one"></span>
+                <span class="orbit-dot dot-two"></span>
+                <span class="orbit-dot dot-three"></span>
+                <div class="orbit-mark">
+                    <div class="terminal">&gt;_</div>
+                    <div class="name">THE ART OF LINUX</div>
+                    <div class="sub">Explore · Learn · Create</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="our-purpose">
+        <div class="section-heading">
+            <div class="eyebrow">WHY THIS PROJECT EXISTS</div>
+            <h2>A notebook for the <span>Linux journey</span></h2>
+            <p>
+                Technology becomes easier to understand when we slow down, experiment,
+                make mistakes and document what we discover. This project turns that
+                process into a growing, organised Linux book.
+            </p>
+        </div>
+        <div class="story-grid">
+            <article class="story-card">
+                <div class="card-icon">&gt;_</div>
+                <h3>Learn by doing</h3>
+                <p>
+                    Each topic is connected to practical terminal work. Rather than
+                    memorising commands, the goal is to understand what they do,
+                    when to use them and what their output tells us.
+                </p>
+            </article>
+            <article class="story-card">
+                <div class="card-icon">{ }</div>
+                <h3>Keep a record</h3>
+                <p>
+                    Notes, examples, useful options and lessons learned belong in one
+                    place. The book can grow over time as new Linux topics are explored
+                    and earlier knowledge becomes clearer.
+                </p>
+            </article>
+            <article class="story-card">
+                <div class="card-icon">⌘</div>
+                <h3>Understand the system</h3>
+                <p>
+                    Linux is not only about entering commands. It is also about
+                    understanding filesystems, processes, storage, users, networking
+                    and the way different parts of a computer work together.
+                </p>
+            </article>
+            <article class="story-card">
+                <div class="card-icon">∞</div>
+                <h3>Stay curious</h3>
+                <p>
+                    There is always another tool, concept or problem to investigate.
+                    The aim is steady progress, independent thinking and the confidence
+                    to explore beyond a tutorial.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="section principles">
+        <div class="section-heading">
+            <div class="eyebrow">THE APPROACH</div>
+            <h2>Three ideas behind <span>every lesson</span></h2>
+            <p>A useful learning resource should help you understand, practise and eventually work things out independently.</p>
+        </div>
+        <div class="principle-grid">
+            <article class="principle">
+                <div class="symbol">01</div>
+                <h3>Clarity before complexity</h3>
+                <p>Start with the basic idea. Build up gradually, without making simple concepts unnecessarily difficult.</p>
+            </article>
+            <article class="principle">
+                <div class="symbol">02</div>
+                <h3>Practice over memorisation</h3>
+                <p>Run commands, inspect results, test options and learn from what actually happens on the system.</p>
+            </article>
+            <article class="principle">
+                <div class="symbol">03</div>
+                <h3>Independence through knowledge</h3>
+                <p>Learn to use manuals, help pages and documentation so that finding answers becomes a skill of its own.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div class="eyebrow">THE ROAD AHEAD</div>
+            <h2>A growing <span>learning journey</span></h2>
+            <p>The book is designed to expand as new areas of Linux are studied.</p>
+        </div>
+        <div class="journey">
+            <div class="journey-line">
+                <article class="journey-step">
+                    <h3>Command-line foundations</h3>
+                    <p>Become comfortable navigating the terminal, working with files and directories, and understanding command options.</p>
+                </article>
+                <article class="journey-step">
+                    <h3>Working with the system</h3>
+                    <p>Explore users, permissions, processes, packages, services, hardware and storage.</p>
+                </article>
+                <article class="journey-step">
+                    <h3>Networking and practical labs</h3>
+                    <p>Investigate network interfaces, connectivity, IP addressing, routers and useful troubleshooting tools.</p>
+                </article>
+                <article class="journey-step">
+                    <h3>Learn to learn independently</h3>
+                    <p>Use <code style="color:#e6bd73">man</code>, <code style="color:#e6bd73">--help</code> and official documentation to research unfamiliar tools and solve problems.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section">
+        <div class="quote-mark">“</div>
+        <blockquote>
+            The goal is not just to know which command to type,
+            but to understand what happens when you type it.
+        </blockquote>
+        <div class="quote-caption">THE SPIRIT OF THE ART OF LINUX</div>
+    </section>
+
+    <section class="closing">
+        <div class="eyebrow">YOUR NEXT STEP</div>
+        <h2>Open the terminal. <span>Start exploring.</span></h2>
+        <p>
+            Every expert once had a first command to learn. Take your time,
+            stay curious and keep building your understanding — one lesson at a time.
+        </p>
+        <a class="btn" href="learn.html">Enter the Linux Book</a>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 <span>The Art of Linux</span> — Learn. Practise. Understand.</p>
+</footer>
+</body>
+</html>
